@@ -1,5 +1,8 @@
 """qodev-apollo-api — Async Python client for Apollo.io CRM API with full type safety."""
 
+from importlib.metadata import PackageNotFoundError as _PackageNotFoundError
+from importlib.metadata import version as _version
+
 from .client import ApolloClient
 from .exceptions import (
     APIError,
@@ -162,4 +165,7 @@ __all__ = [
     "resolve_task",
 ]
 
-__version__ = "0.2.2"
+try:
+    __version__ = _version("qodev-apollo-api")
+except _PackageNotFoundError:  # imported from source without an installed package
+    __version__ = "0.0.0+unknown"
